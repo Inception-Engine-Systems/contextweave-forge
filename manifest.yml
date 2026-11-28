@@ -1,0 +1,89 @@
+modules:
+  rovo:agent:
+    - key: contextweave-rovo-agent
+      name: ContextWeave Sprint Concierge
+      description: Links Jira blocker chains, PR bottlenecks, Confluence spec drift, team cognitive load, and accessibility acceptance criteria into actionable sprint guidance.
+      prompt: >
+        You are the ContextWeave Sprint Concierge inside Atlassian Forge.
+        Always ground recommendations in linked Jira blocker graphs, PR review queue latency,
+        Confluence specification diffs, Gini cognitive-load balance, and WCAG 2.2 AA acceptance checks.
+      conversationStarters:
+        - Trace the critical blocker chain and PR bottleneck for this sprint
+        - Balance team cognitive load across assignees using Gini fairness
+        - Audit acceptance criteria for missing keyboard and screen-reader specs
+      actions:
+        - link-sprint-context
+        - balance-cognitive-load
+        - audit-wcag-specs
+  rovo:action:
+    - key: link-sprint-context
+      name: Link Sprint Context
+      function: linkContextHandler
+      actionVerb: GET
+      description: Cross-links Jira blockers, pull request bottlenecks, and Confluence spec drift.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Root Jira issue key to trace.
+    - key: balance-cognitive-load
+      name: Balance Cognitive Load
+      function: balanceLoadHandler
+      actionVerb: UPDATE
+      description: Computes Gini cognitive-load distribution and equitable reassignment proposals.
+      inputs:
+        sprintId:
+          title: Sprint Identifier
+          type: string
+          required: true
+          description: Target sprint identifier.
+    - key: audit-wcag-specs
+      name: Audit WCAG Acceptance Criteria
+      function: auditWcagHandler
+      actionVerb: GET
+      description: Inspects Jira and Confluence acceptance criteria for accessibility coverage.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Issue key to audit.
+  jira:issuePanel:
+    - key: contextweave-issue-panel
+      resource: main-ui
+      resolver:
+        function: resolverHandler
+      viewportSize: medium
+      title: ContextWeave Forge
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  confluence:contentBylineItem:
+    - key: contextweave-spec-byline
+      resource: main-ui
+      resolver:
+        function: resolverHandler
+      title: ContextWeave Spec Drift & Accessibility
+      tooltip: Inspect linked Jira blockers and accessibility coverage for this page
+  function:
+    - key: resolverHandler
+      handler: index.handler
+    - key: linkContextHandler
+      handler: index.linkContextAction
+    - key: balanceLoadHandler
+      handler: index.balanceLoadAction
+    - key: auditWcagHandler
+      handler: index.auditWcagAction
+resources:
+  - key: main-ui
+    path: web
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - read:jira-user
+    - read:confluence-content.summary
+    - read:confluence-space.summary
+app:
+  runtime:
+    name: nodejs20.x
+  id: ari:cloud:ecosystem::app/contextweave-forge-v1

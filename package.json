@@ -1,0 +1,19 @@
+{
+  "name": "contextweave-forge",
+  "version": "1.0.0",
+  "description": "Atlassian Forge & Rovo sprint context weaver, cognitive-load Gini balancer, and WCAG 2.2 spec auditor.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test tests/contextweave.test.mjs",
+    "lint": "node --check src/index.mjs src/context_engine.mjs src/burnout_balancer.mjs src/wcag_spec_auditor.mjs web/app.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^4.3.0",
+    "@forge/resolver": "^1.6.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

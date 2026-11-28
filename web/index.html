@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextWeave Forge | Sprint Context, Gini Balance & WCAG Auditor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    :root {
+      --harmonic-pad: 13px;
+      --harmonic-gap: 21px;
+      --harmonic-rail: 34px;
+    }
+    header.cw-header {
+      min-width: 0;
+    }
+    .cw-surface-grain {
+      background-image: radial-gradient(circle at 20% 20%, rgba(46, 111, 78, 0.05), transparent 55%);
+    }
+    @media (max-width: 900px) {
+      .cw-main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="cw-surface-grain">
+  <div class="cw-shell">
+    <header class="cw-header">
+      <div class="cw-brand">
+        <h1 class="cw-brand-title">ContextWeave Forge</h1>
+        <span class="cw-brand-sub">Atlassian Forge &amp; Rovo Concierge</span>
+      </div>
+      <div class="cw-actions">
+        <button id="cw-load-sample" class="cw-btn cw-btn-primary" data-intent="primary" type="button">Load Sample Sprint</button>
+        <button id="cw-export-btn" class="cw-btn" type="button">Export JSON</button>
+        <button id="cw-reset-btn" class="cw-btn" type="button">Reset</button>
+      </div>
+    </header>
+
+    <main class="cw-main">
+      <section class="cw-rail" aria-label="Sprint Ledger Overview">
+        <div class="cw-ledger-block">
+          <p class="cw-kicker">Sprint Signal Ledger</p>
+          <h2 class="cw-headline">Unblock delivery without burning out your team.</h2>
+          <p class="cw-copy">ContextWeave cross-links Jira dependency chains, aged pull-request queues, Confluence specification drift, Gini cognitive load, and WCAG 2.2 accessibility gaps in one calm workspace.</p>
+        </div>
+
+        <div class="cw-canvas-frame">
+          <canvas id="cw-tension-canvas" aria-label="Live sprint dependency tension waveform"></canvas>
+        </div>
+
+        <div class="cw-metrics-strip">
+          <div class="cw-metric">
+            <div class="cw-metric-label">SPRINT HEALTH</div>
+            <div id="cw-metric-health" class="cw-metric-val">Awaiting</div>
+          </div>
+          <div class="cw-metric">
+            <div class="cw-metric-label">LOAD GINI</div>
+            <div id="cw-metric-gini" class="cw-metric-val">0.00</div>
+          </div>
+          <div class="cw-metric">
+            <div class="cw-metric-label">WCAG 2.2 AA</div>
+            <div id="cw-metric-wcag" class="cw-metric-val">Ready</div>
+          </div>
+        </div>
+
+        <div class="cw-rovo-box" aria-live="polite">
+          <div class="cw-kicker"><span class="cw-live-dot"></span>Rovo Sprint Concierge</div>
+          <div id="cw-rovo-output">Rovo Sprint Concierge ready. Trigger a sample sprint or export a JSON briefing.</div>
+        </div>
+      </section>
+
+      <section class="cw-rail" aria-label="Diagnostic Details">
+        <div class="cw-tabs" role="tablist" aria-label="Diagnostic views">
+          <button class="cw-tab" role="tab" aria-selected="true" data-tab="blockers" type="button">Blocker Chains</button>
+          <button class="cw-tab" role="tab" aria-selected="false" data-tab="burnout" type="button">Gini Balance</button>
+          <button class="cw-tab" role="tab" aria-selected="false" data-tab="wcag" type="button">WCAG Specs</button>
+        </div>
+        <div id="cw-detail-list" class="cw-list"></div>
+      </section>
+    </main>
+
+    <footer class="cw-footer">
+      <span>Zero-Login Judge Sandbox | Runs on @forge/api + Built-in LanguageModel fallback</span>
+      <span>Botanical Ledger UI | MIT License</span>
+    </footer>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
