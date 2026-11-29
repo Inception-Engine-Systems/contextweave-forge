@@ -318,3 +318,7 @@ body {
     display: none;
   }
 }
+
+/* ui-motion-calibration-start */
+:root { --ui-spring-curve: cubic-bezier(0.6142, 0.2177, 0.4045, 1.1040); }
+/* ui-motion-calibration-end */
