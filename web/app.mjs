@@ -181,7 +181,9 @@ async function generateRovoGuidance(briefing) {
         gini: briefing.gini,
         topBlocker: briefing.blockerChains[0]
       }));
-      if (reply && reply.trim()) return `Chrome Built-in AI (LanguageModel): ${reply.trim()}`;
+      if (reply && reply.trim() && !/not available in chromium|echoing back the input/i.test(reply)) {
+        return `Chrome Built-in AI (LanguageModel): ${reply.trim()}`;
+      }
     } catch (_) {
       // Deterministic fallback below
     }
