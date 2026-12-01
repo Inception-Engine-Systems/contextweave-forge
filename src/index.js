@@ -21,13 +21,18 @@ let forgeStorage = null;
 
 try {
   const resolverMod = await import("@forge/resolver");
-  if (resolverMod && (resolverMod.default || resolverMod.Resolver)) {
-    ResolverImpl = resolverMod.default || resolverMod.Resolver;
+  const candidate =
+    (typeof resolverMod?.default === "function" && resolverMod.default) ||
+    (typeof resolverMod?.default?.default === "function" && resolverMod.default.default) ||
+    (typeof resolverMod?.Resolver === "function" && resolverMod.Resolver) ||
+    null;
+  if (candidate) {
+    ResolverImpl = candidate;
   }
   const apiMod = await import("@forge/api");
-  forgeApi = apiMod.default || null;
-  forgeRoute = apiMod.route || null;
-  forgeStorage = apiMod.storage || null;
+  forgeApi = apiMod?.default?.default || apiMod?.default || null;
+  forgeRoute = apiMod?.route || apiMod?.default?.route || null;
+  forgeStorage = apiMod?.storage || apiMod?.default?.storage || null;
 } catch (_) {
   // Zero-dependency local test and sandbox fallback when @forge/* packages are not installed
 }
