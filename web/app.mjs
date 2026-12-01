@@ -288,9 +288,29 @@ function renderPanel() {
   }
 }
 
+async function tryForgeBridgeBriefing(payload) {
+  try {
+    const bridge = window.__FORGE_BRIDGE__ || window.AP?.forgeBridge || null;
+    if (bridge && typeof bridge.invoke === "function") {
+      const live = await bridge.invoke("getSprintBriefing", payload);
+      if (live && live.contextGraph) {
+        return {
+          ...analyzeLocalSprint(payload),
+          forgeBridgeConnected: true,
+          forgeBriefing: live
+        };
+      }
+    }
+  } catch (_) {
+    // Standalone browser sandbox continues cleanly with deterministic local engine
+  }
+  return null;
+}
+
 async function activateScenario() {
   activePreset = "authSprint";
-  currentBriefing = analyzeLocalSprint(SCENARIOS.authSprint);
+  const bridged = await tryForgeBridgeBriefing(SCENARIOS.authSprint);
+  currentBriefing = bridged || analyzeLocalSprint(SCENARIOS.authSprint);
   renderPanel();
   const guidance = await generateRovoGuidance(currentBriefing);
   document.getElementById("cw-rovo-output").textContent = guidance;

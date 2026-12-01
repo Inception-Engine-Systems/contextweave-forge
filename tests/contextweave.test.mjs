@@ -17,8 +17,9 @@ import {
 import {
   linkContextAction,
   balanceLoadAction,
-  auditWcagAction
-} from "../src/index.mjs";
+  auditWcagAction,
+  fetchConfluencePageSnapshot
+} from "../src/index.js";
 
 const SAMPLE_PAYLOAD = {
   sprintId: "SPRINT-42",
@@ -158,4 +159,9 @@ test("Rovo action handlers return deterministic structured payloads", async () =
 
 test("buildSprintContextGraph rejects non-object payloads cleanly", () => {
   assert.throws(() => buildSprintContextGraph(null), /Invalid sprint payload/);
+});
+
+test("fetchConfluencePageSnapshot degrades gracefully outside Forge runtime", async () => {
+  const snap = await fetchConfluencePageSnapshot("CONF-88");
+  assert.equal(snap, null);
 });

@@ -48,6 +48,20 @@ export async function fetchJiraSprintSnapshot(issueKey) {
   return null;
 }
 
+export async function fetchConfluencePageSnapshot(pageId) {
+  try {
+    if (forgeApi && forgeRoute) {
+      const res = await forgeApi.asUser().requestConfluence(forgeRoute`/wiki/api/v2/pages/${pageId}`);
+      if (res && res.ok) {
+        return await res.json();
+      }
+    }
+  } catch (_) {
+    // Offline or sandbox fallback handled cleanly by caller
+  }
+  return null;
+}
+
 export async function computeSprintBriefing(payload) {
   const contextGraph = buildSprintContextGraph(payload);
   const burnout = balanceCognitiveLoad(payload.team || []);
@@ -90,14 +104,35 @@ resolver.define("getJiraIssueContext", async ({ payload }) => {
   return { issueKey: key, liveIssue };
 });
 
+resolver.define("getConfluenceSpecContext", async ({ payload }) => {
+  const pageId = payload && payload.pageId ? String(payload.pageId) : "";
+  if (!pageId) {
+    return { error: "pageId is required" };
+  }
+  const livePage = await fetchConfluencePageSnapshot(pageId);
+  return { pageId, livePage };
+});
+
 export const handler = resolver.getDefinitions();
 
 export async function linkContextAction(event) {
   const issueKey = event?.issueKey || "CW-101";
-  const graph = buildSprintContextGraph(event?.payload || { issues: [{ key: issueKey, summary: "Target issue" }] });
+  const liveIssue = await fetchJiraSprintSnapshot(issueKey);
+  const basePayload = event?.payload || {
+    issues: [
+      {
+        key: issueKey,
+        summary: liveIssue?.fields?.summary || "Target issue",
+        priority: liveIssue?.fields?.priority?.name?.toLowerCase() || "high",
+        status: liveIssue?.fields?.status?.name || "In Progress"
+      }
+    ]
+  };
+  const graph = buildSprintContextGraph(basePayload);
   return {
     action: "link-sprint-context",
     issueKey,
+    liveJiraConnected: Boolean(liveIssue),
     healthIndex: graph.healthIndex,
     topBlocker: graph.blockerChains[0] || null
   };
