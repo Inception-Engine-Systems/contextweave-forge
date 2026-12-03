@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "verified_at_utc": "2026-12-03T14:34:34.123156+00:00",
+  "viewports": [
+    "390x844",
+    "1280x800"
+  ],
+  "checks": [
+    {
+      "viewport": "390x844",
+      "passed": true,
+      "health": "47/100",
+      "gini": "0.40",
+      "export_file": "contextweave-sprint-briefing.json",
+      "innerW": 390,
+      "innerH": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "titleWidth": 192,
+      "minBtnH": 44
+    },
+    {
+      "viewport": "1280x800",
+      "passed": true,
+      "health": "47/100",
+      "gini": "0.40",
+      "export_file": "contextweave-sprint-briefing.json",
+      "innerW": 1280,
+      "innerH": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "titleWidth": 241,
+      "minBtnH": 44
+    }
+  ],
+  "console_errors": 0,
+  "page_errors": 0
+}

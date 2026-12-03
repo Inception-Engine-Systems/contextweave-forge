@@ -6,7 +6,7 @@
   "intent": "Atlassian Forge and Rovo sprint context weaver and WCAG spec auditor",
   "planned_at": "2026-12-01T11:48:37.509846+00:00",
   "planned_epoch": 1796125717,
-  "app_dir": "/volume1/The Vault/Inception Engine Systems/tenants/jaharoni/workspaces/hackathon-clean-room/codegeist-2026",
+  "app_dir": ".",
   "atelier_studios": {
     "open_design_5250": {
       "online": true,
@@ -30,7 +30,7 @@
     "mono_font": "IBM Plex Mono",
     "topology": "UNIQUE NON-STATIC TOPOLOGY (Colour chapters): Every section is a chapter with its own flat colour, floor to ceiling. The page reads like a set of posters hung in a row, held together by one typeface and one grid. The colours are not decoration: they come from the subject (the brand's packaging, the artist MUST include bespoke non-repeated layout, real interactive kinetic layer (Canvas/WebGL/animated SVG/drag physics), working slide-out Settings & Detail drawers, and zero static flat card clones.",
     "motion_engine": "Carried picture: Live spring-damped motion, drag/scrub interaction, animated transitions",
-    "surface_path": "/volume1/The Vault/Inception Engine Systems/tenants/jaharoni/workspaces/hackathon-clean-room/codegeist-2026/web/index.html",
+    "surface_path": "web/index.html",
     "claimed_at": "2026-11-28T12:40:08.992256+00:00"
   },
   "scroll_architecture": "zero_scroll_paged",
