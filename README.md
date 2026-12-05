@@ -5,7 +5,7 @@
 ## For Judges: Start Here
 
 - **Live Judge Sandbox (Zero Login)**: https://inception-engine-systems.github.io/contextweave-forge/
-- **Demo Video**: `demo/contextweave_demo.mp4` (1080p60 H.264 walkthrough)
+- **Demo Video**: https://youtu.be/07WvU3EO4Ao (`demo/contextweave_demo.mp4`, 1080p60 H.264 walkthrough)
 - **Local Verification**: `npm test` (runs deterministic `node --test` suite with zero external keys)
 
 ## Inspiration

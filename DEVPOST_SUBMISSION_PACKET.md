@@ -4,7 +4,7 @@
 - **Project Name**: ContextWeave Forge
 - **Repository**: https://github.com/Inception-Engine-Systems/contextweave-forge
 - **Live Sandbox URL**: https://inception-engine-systems.github.io/contextweave-forge/
-- **Demo Video**: `demo/contextweave_demo.mp4`
+- **Demo Video**: https://youtu.be/07WvU3EO4Ao (`demo/contextweave_demo.mp4`)
 
 ## Pitch
 
