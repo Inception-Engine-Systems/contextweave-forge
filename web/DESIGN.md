@@ -1,44 +1,23 @@
-# DESIGN.md - ContextWeave Forge (`contextweave-forge`)
+# DESIGN.md - ContextWeave Forge Web Surface (`contextweave-forge`)
 
 ## 1. Overview & Purpose
-- **Plan ID**: `DP-CONTEXTWEAVE-FORGE-cd1efb21` (Planned at `2026-11-28T12:40:08.992725+00:00`)
-- **Intent**: Atlassian Forge sprint context, Gini burnout balancer, and WCAG auditor
-- **Scroll & Stage Architecture**: `zero_scroll_paged` (Zero endless scrolling; max inner scroll ratio `<= 1.45x`).
+- **Plan ID**: `DP-CONTEXTWEAVE-FORGE-WEB-v2`
+- **Intent**: Atlassian Forge and Rovo dependency DAG solver, Confluence ADF AST differ, and 2,000-trial Monte Carlo sprint cockpit
+- **Scroll & Stage Architecture**: `zero_scroll_paged` (Zero outer-viewport scrolling across 7 viewports from `360x640` to `3840x2160`).
 
-## 2. Unique Brand Palette (Non-Repeating Lineage)
-- **Canvas Ground**: `#133621`
-- **Primary Accent**: `#f4d96c`
-- **Uniqueness Guarantee**: Registered in `design_lineage_uniqueness.canonical.json` with zero collision against all sibling Inception Engine surfaces and zero banned templates.
+## 2. Unique Brand Palette (Editorial Graph Studio)
+- **Canvas Ground**: `#FAF8F5` (warm ivory linen)
+- **Surface Paper**: `#FFFFFF` / `#F3EFE8` (warm vellum)
+- **Charcoal Ink**: `#18181B`
+- **Primary Accent**: `#4338CA` (royal indigo-violet)
+- **Semantic Accents**: `#0F766E` (verified teal), `#B45309` (cycle/risk amber), `#B91C1C` (tamper crimson)
 
 ## 3. Typography Pairing
-- **Display Font**: `Epilogue`
-- **UI & Body Font**: `Epilogue`
-- **Telemetry / Tabular Mono**: `IBM Plex Mono` (`font-variant-numeric: tabular-nums`)
+- **Display & UI Font**: `Sora`
+- **Telemetry & Tabular Mono**: `IBM Plex Mono` (`font-variant-numeric: tabular-nums`)
 
-## 4. Screen-Space Budgets (Phone-First + Desktop)
-- **iPhone Safari Real Visible (`390 x 664`)**:
-  - Top Header: `<= 52px` tall, max `2` horizontal clusters (`minmax(0,1fr) auto`), ellipsis guard, zero colliding center pills.
-  - Controls / Filter Strip: `<= 48px` tall using `bottom_sheet` (never multi-row pill walls).
-  - Bottom Navigation: `<= 56px` tall with full stage clearance (zero card occlusion).
-  - Primary Content Stage: `>= 74.3%` of screen height visible immediately on Screen 1 without scrolling.
-- **Desktop Studio (`1440 x 900`)**:
-  - Top Header: `<= 58px` tall; Primary Workbench `>= 78.0%` of viewport height.
-
-## 5. Elevation & Borders
-- Hairline structural borders (`1px solid`), subtle layered elevation, high-contrast readable text (`>= 7:1` primary copy).
-
-## 6. Shapes & Touch Ergonomics
-- Every interactive button, chip, tab, and close trigger enforces `min-height: 44px; min-width: 44px` on touch devices (`touch-action: manipulation`).
-
-## 7. Motion & Transitions
-- Carried picture: Live spring-damped motion, drag/scrub interaction, animated transitions
-- Compositor-only (`transform`, `opacity`), `<= 240ms`, full `@media (prefers-reduced-motion: reduce)` support.
-
-## 8. Plain-English Copy Law
-- Warm, direct human language. Zero developer codes, zero spaced em-dashes, and zero desktop keyboard instructions (`Press /`, `Click`, `Hover`) shown on mobile touch screens.
-
-## 9. Interactive Control & State Inventory
-- `Primary Stage Interactive Controls (zero dead buttons)`
-- `Slide-Over / Bottom-Sheet Settings & Filter Drawer (open, apply, reset, Escape/backdrop close)`
-- `Bounded Deck / View Switcher (zero endless scroll)`
-- `LocalStorage State Persistence across reloads`
+## 4. Interactive Controls
+- Scenario selector (`Auth Mobile Gateway`, `PCI Ledger Settlement`, `WCAG Design Rollout`)
+- Primary solver trigger (`Run Graph & Rebalance`) + Cycle-break and Rebalance preview toggles
+- 4 diagnostic tabs (`DAG & Cycles`, `ADF Spec Drift`, `Monte Carlo & Gini`, `WCAG & Audit Seal`)
+- Interactive SHA-256 tamper simulator, restore seal, compensating rollback, slide-over Benchmarks drawer, and JSON proof export

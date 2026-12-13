@@ -4,9 +4,9 @@
   "schema": "https://pen.dev/schemas/v2.26/document.pen.json",
   "engine": "Atelier OpenDesign (:5250) + Inception Design (:5460)",
   "penId": "pen_contextweave_forge",
-  "planId": "DP-CONTEXTWEAVE-FORGE-dc2c92ae",
+  "planId": "DP-CONTEXTWEAVE-FORGE-e5d03db8",
   "title": "ContextWeave Forge",
-  "savedAt": "2026-12-01T11:48:37.509925+00:00",
+  "savedAt": "2026-12-13T11:23:58.971295+00:00",
   "preservedFonts": [
     "Epilogue",
     "Epilogue",
@@ -93,16 +93,39 @@
               "fill": "$--bg"
             },
             {
+              "id": "mobile-compact-bar",
+              "type": "frame",
+              "role": "controls",
+              "name": "1-Row Search + Filter Bottom-Sheet Trigger",
+              "x": 0,
+              "y": 48,
+              "width": 390,
+              "height": 42,
+              "filterStrategy": "bottom_sheet",
+              "fill": "$--bg"
+            },
+            {
               "id": "mobile-primary-stage",
               "type": "frame",
               "role": "primary-stage",
               "name": "Primary Zero-Scroll Stage (zero_scroll_paged)",
               "x": 0,
-              "y": 48,
+              "y": 90,
               "width": 390,
-              "height": 616,
-              "viewportSharePct": 92.8,
+              "height": 520,
+              "viewportSharePct": 78.3,
               "fill": "$--bg"
+            },
+            {
+              "id": "mobile-bottom-nav",
+              "type": "frame",
+              "role": "navigation",
+              "name": "Safe-Area Bottom Tab Bar (Non-Occluding)",
+              "x": 0,
+              "y": 610,
+              "width": 390,
+              "height": 54,
+              "fill": "$--accent"
             }
           ]
         }
@@ -188,15 +211,36 @@
           "overflowRule": "grid-template-columns: minmax(0,1fr) auto; ellipsis title; zero center badges"
         },
         {
+          "id": "mobile-compact-bar",
+          "type": "frame",
+          "role": "controls",
+          "name": "1-Row Search + Filter Bottom-Sheet Trigger",
+          "x": 0,
+          "y": 48,
+          "width": 390,
+          "height": 42,
+          "filterStrategy": "bottom_sheet"
+        },
+        {
           "id": "mobile-primary-stage",
           "type": "frame",
           "role": "primary-stage",
           "name": "Primary Zero-Scroll Stage (zero_scroll_paged)",
           "x": 0,
-          "y": 48,
+          "y": 90,
           "width": 390,
-          "height": 616,
-          "viewportSharePct": 92.8
+          "height": 520,
+          "viewportSharePct": 78.3
+        },
+        {
+          "id": "mobile-bottom-nav",
+          "type": "frame",
+          "role": "navigation",
+          "name": "Safe-Area Bottom Tab Bar (Non-Occluding)",
+          "x": 0,
+          "y": 610,
+          "width": 390,
+          "height": 54
         }
       ]
     },

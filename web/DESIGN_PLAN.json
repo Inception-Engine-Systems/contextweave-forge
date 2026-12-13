@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0.0",
-  "plan_id": "DP-CONTEXTWEAVE-FORGE-cd1efb21",
-  "slug": "contextweave-forge",
+  "plan_id": "DP-CONTEXTWEAVE-FORGE-WEB-d55220da",
+  "slug": "contextweave-forge-web",
   "title": "ContextWeave Forge",
-  "intent": "Atlassian Forge sprint context, Gini burnout balancer, and WCAG auditor",
-  "planned_at": "2026-11-28T12:40:08.992725+00:00",
-  "planned_epoch": 1795869608,
-  "app_dir": "web",
+  "intent": "Atlassian Forge and Rovo dependency DAG solver, Confluence ADF AST differ, and Monte Carlo sprint cockpit",
+  "planned_at": "2026-12-13T11:23:59.104771+00:00",
+  "planned_epoch": 1797161039,
+  "app_dir": "./web",
   "atelier_studios": {
     "open_design_5250": {
       "online": true,
@@ -22,16 +22,16 @@
     }
   },
   "lineage": {
-    "product": "contextweave-forge",
-    "bg": "#133621",
-    "accent": "#f4d96c",
-    "display_font": "Epilogue",
-    "body_font": "Epilogue",
+    "product": "contextweave-forge-web",
+    "bg": "#FAF8F5",
+    "accent": "#4338CA",
+    "display_font": "Sora",
+    "body_font": "Sora",
     "mono_font": "IBM Plex Mono",
-    "topology": "UNIQUE NON-STATIC TOPOLOGY (Colour chapters): Every section is a chapter with its own flat colour, floor to ceiling. The page reads like a set of posters hung in a row, held together by one typeface and one grid. The colours are not decoration: they come from the subject (the brand's packaging, the artist MUST include bespoke non-repeated layout, real interactive kinetic layer (Canvas/WebGL/animated SVG/drag physics), working slide-out Settings & Detail drawers, and zero static flat card clones.",
-    "motion_engine": "Carried picture: Live spring-damped motion, drag/scrub interaction, animated transitions",
+    "topology": "UNIQUE NON-STATIC TOPOLOGY (The name as a monument): The name is the headline. Set it so large that it becomes architecture: as wide as the viewport, cropped by an edge, or stacked to fill the screen. Nothing else on the first screen competes; the description of what this is drops to a single small sentence. The MUST include bespoke non-repeated layout, real interactive kinetic layer (Canvas/WebGL/animated SVG/drag physics), working slide-out Settings & Detail drawers, and zero static flat card clones.",
+    "motion_engine": "Index with preview: Live spring-damped motion, drag/scrub interaction, animated transitions",
     "surface_path": "web/index.html",
-    "claimed_at": "2026-11-28T12:40:08.992256+00:00"
+    "claimed_at": "2026-12-13T11:23:59.104053+00:00"
   },
   "scroll_architecture": "zero_scroll_paged",
   "screen_budgets": {

@@ -1,13 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="refresh" content="0; url=./web/" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ContextWeave Forge | Launching Judge Sandbox</title>
-  <script>window.location.replace("./web/");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ContextWeave Forge | Editorial Graph Studio for Atlassian Rovo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./web/styles.css" />
+  <style>
+    :root {
+      --studio-pad: 13px;
+      --studio-gap: 21px;
+      --studio-rail: 34px;
+      --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cw-header {
+      min-width: 0;
+    }
+    .cw-editorial-surface {
+      background-image: radial-gradient(circle at 86% 10%, rgba(67, 56, 202, 0.075), transparent 46%);
+    }
+    @keyframes cwDotGlow {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    @media (max-width: 960px) {
+      .cw-main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body style="font-family: system-ui, sans-serif; padding: 2rem; background: #133621; color: #F6F4EF;">
-  <p>Opening <a href="./web/" style="color: #F4D96C;">ContextWeave Forge Judge Sandbox</a>...</p>
+<body class="cw-editorial-surface">
+  <div class="cw-grain" aria-hidden="true"></div>
+  <div class="cw-shell">
+    <header class="cw-header">
+      <div class="cw-brand">
+        <div class="cw-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="12" cy="18" r="3" />
+            <path d="M8.5 7.5L11 15.5M15.5 7.5L13 15.5M9 6h6" />
+          </svg>
+        </div>
+        <div class="cw-brand-copy">
+          <h1 class="cw-brand-title">ContextWeave Forge</h1>
+          <span class="cw-brand-sub">Atlassian Forge &amp; Rovo Graph Studio</span>
+        </div>
+      </div>
+
+      <div class="cw-actions">
+        <select id="cw-preset-select" class="cw-select" aria-label="Sprint Scenario Preset">
+          <option value="authMobileGateway">Auth Mobile Gateway</option>
+          <option value="pciLedgerSettlement">PCI Ledger Settlement</option>
+          <option value="wcagDesignRollout">WCAG Design Rollout</option>
+        </select>
+        <button id="cw-run-btn" class="cw-btn cw-btn-primary" data-intent="primary" type="button">Run Graph &amp; Rebalance</button>
+        <button id="cw-bench-btn" class="cw-btn" type="button">Benchmarks</button>
+        <button id="cw-export-btn" class="cw-btn" type="button">Export Proof</button>
+        <button id="cw-reset-btn" class="cw-btn" type="button">Reset</button>
+      </div>
+    </header>
+
+    <main class="cw-main">
+      <section class="cw-rail" aria-label="Blocker DAG and Monte Carlo Studio">
+        <div class="cw-card">
+          <div class="cw-card-head">
+            <span class="cw-kicker">Tarjan Dependency DAG &amp; Cycle Breaker</span>
+            <div class="cw-toolbar-inline">
+              <button id="cw-toggle-cycle-btn" class="cw-btn cw-btn-compact" type="button">Tarjan Cycles Broken</button>
+              <button id="cw-toggle-rebal-btn" class="cw-btn cw-btn-compact" type="button">Showing Rebalanced</button>
+            </div>
+          </div>
+          <h2 class="cw-headline">Resolve circular Jira blockers before sprint delivery slips.</h2>
+          <p class="cw-copy">ContextWeave links cross-project dependency graphs, Confluence ADF structural diffs, 2,000-trial Monte Carlo forecasts, Gini burnout load balance, and SHA-256 audit seals.</p>
+        </div>
+
+        <div class="cw-canvas-wrap">
+          <canvas id="cw-dag-canvas" aria-label="Interactive Jira dependency graph canvas"></canvas>
+        </div>
+
+        <div class="cw-canvas-sub">
+          <canvas id="cw-mc-canvas" aria-label="2000-trial Monte Carlo sprint delivery histogram"></canvas>
+        </div>
+
+        <div class="cw-rovo-box" aria-live="polite">
+          <div class="cw-kicker"><span class="cw-live-dot"></span>Rovo Sprint Concierge</div>
+          <div id="cw-rovo-output">ContextWeave Sprint Concierge ready. Select a workspace preset and run the solver.</div>
+        </div>
+      </section>
+
+      <section class="cw-rail" aria-label="Diagnostic Ledger">
+        <div class="cw-metrics-strip">
+          <div class="cw-metric">
+            <div class="cw-metric-label">SPRINT HEALTH</div>
+            <div id="cw-metric-health" class="cw-metric-val">Awaiting</div>
+          </div>
+          <div class="cw-metric">
+            <div class="cw-metric-label">MONTE CARLO P85</div>
+            <div id="cw-metric-p85" class="cw-metric-val">--</div>
+          </div>
+          <div class="cw-metric">
+            <div class="cw-metric-label">LOAD GINI</div>
+            <div id="cw-metric-gini" class="cw-metric-val">0.00</div>
+          </div>
+          <div class="cw-metric">
+            <div class="cw-metric-label">AUDIT SEAL</div>
+            <div id="cw-metric-seal" class="cw-metric-val">Ready</div>
+          </div>
+        </div>
+
+        <div class="cw-tabs" role="tablist" aria-label="Diagnostic views">
+          <button class="cw-tab" role="tab" aria-selected="true" data-tab="dag" type="button">DAG &amp; Cycles</button>
+          <button class="cw-tab" role="tab" aria-selected="false" data-tab="adf" type="button">ADF Spec Drift</button>
+          <button class="cw-tab" role="tab" aria-selected="false" data-tab="montecarlo" type="button">Monte Carlo &amp; Gini</button>
+          <button class="cw-tab" role="tab" aria-selected="false" data-tab="audit" type="button">WCAG &amp; Audit Seal</button>
+        </div>
+
+        <div id="cw-detail-list" class="cw-list"></div>
+      </section>
+    </main>
+
+    <footer class="cw-footer">
+      <span>Atlassian Forge nodejs22.x | 7 Rovo Agent Actions | Zero-Login Sandbox</span>
+      <span>Editorial Graph Studio | MIT License</span>
+    </footer>
+  </div>
+
+  <div id="cw-drawer-backdrop" class="cw-drawer-backdrop" aria-hidden="true">
+    <aside class="cw-drawer" role="dialog" aria-label="Empirical Benchmarks and Forge Manifest">
+      <div class="cw-card-head">
+        <div>
+          <div class="cw-kicker">Empirical Evaluation</div>
+          <h2 class="cw-headline" style="margin-bottom:0;">5-Workload Graph Benchmark</h2>
+        </div>
+        <button id="cw-close-drawer" class="cw-btn" type="button">Close</button>
+      </div>
+      <div id="cw-bench-body" class="cw-list"></div>
+      <div class="cw-row">
+        <div class="cw-row-main">
+          <strong>Registered Forge &amp; Rovo Actions</strong>
+          <div class="cw-row-meta cw-mono">link-sprint-context, balance-cognitive-load, audit-wcag-specs, analyze-blocker-blast-radius, reconcile-spec-drift, simulate-sprint-rebalance, seal-audit-context</div>
+        </div>
+        <span class="cw-badge cw-badge-indigo">nodejs22.x</span>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="./web/app.js"></script>
 </body>
 </html>

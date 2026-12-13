@@ -2,22 +2,28 @@ modules:
   rovo:agent:
     - key: contextweave-rovo-agent
       name: ContextWeave Sprint Concierge
-      description: Links Jira blocker chains, PR bottlenecks, Confluence spec drift,
-        team cognitive load, and accessibility acceptance criteria into
-        actionable sprint guidance.
+      description: Links Jira blocker DAGs (Tarjan SCC cycle breaking and CPM slack),
+        Confluence ADF AST spec drift, 2,000-trial Monte Carlo sprint forecasts,
+        team Gini cognitive load balance, and WCAG 2.2 AA acceptance audits.
       prompt: >
         You are the ContextWeave Sprint Concierge inside Atlassian Forge. Always
-        ground recommendations in linked Jira blocker graphs, PR review queue
-        latency, Confluence specification diffs, Gini cognitive-load balance,
-        and WCAG 2.2 AA acceptance checks.
+        ground recommendations in Tarjan SCC cycle-broken Jira blocker DAGs,
+        critical-path slack, Confluence ADF AST spec diffs, 2,000-trial Monte
+        Carlo p50/p85/p95 delivery dates, Gini cognitive-load balance, SHA-256
+        Merkle audit seals, and WCAG 2.2 AA acceptance checks.
       conversationStarters:
-        - Trace the critical blocker chain and PR bottleneck for this sprint
-        - Balance team cognitive load across assignees using Gini fairness
-        - Audit acceptance criteria for missing keyboard and screen-reader specs
+        - Trace cross-project blocker blast radius and break dependency cycles
+        - Reconcile unlinked Confluence ADF spec drift against Jira epic criteria
+        - Simulate 2,000-trial Monte Carlo delivery odds and rebalance team load
+        - Seal sprint audit context with rollback receipt and verify WCAG 2.2 AA
       actions:
         - link-sprint-context
         - balance-cognitive-load
         - audit-wcag-specs
+        - analyze-blocker-blast-radius
+        - reconcile-spec-drift
+        - simulate-sprint-rebalance
+        - seal-audit-context
   action:
     - key: link-sprint-context
       name: Link Sprint Context
@@ -55,6 +61,54 @@ modules:
           type: string
           required: true
           description: Issue key to audit.
+    - key: analyze-blocker-blast-radius
+      name: Analyze Blocker Blast Radius
+      function: analyzeBlastRadiusHandler
+      actionVerb: GET
+      description: Runs Tarjan strongly-connected-components cycle breaking, CPM slack,
+        and cross-project downstream blast-radius scoring.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Root Jira issue key to analyze blast radius.
+    - key: reconcile-spec-drift
+      name: Reconcile Confluence Spec Drift
+      function: reconcileSpecDriftHandler
+      actionVerb: UPDATE
+      description: Diffs Confluence ADF AST nodes against Jira epic and story acceptance
+        criteria and emits idempotent sync patches with rollback snapshots.
+      inputs:
+        pageId:
+          title: Confluence Page ID
+          type: string
+          required: true
+          description: Confluence page identifier to reconcile against Jira tickets.
+    - key: simulate-sprint-rebalance
+      name: Simulate Sprint Rebalance
+      function: simulateRebalanceHandler
+      actionVerb: UPDATE
+      description: Executes 2,000-trial deterministic Monte Carlo delivery simulation and
+        computes optimal ticket and PR reviewer reassignments.
+      inputs:
+        sprintId:
+          title: Sprint Identifier
+          type: string
+          required: true
+          description: Target sprint identifier for simulation.
+    - key: seal-audit-context
+      name: Seal Audit Context
+      function: sealAuditContextHandler
+      actionVerb: CREATE
+      description: Seals sprint decisions into a SHA-256 Merkle audit envelope with
+        deterministic compensating rollback operations.
+      inputs:
+        sprintId:
+          title: Sprint Identifier
+          type: string
+          required: true
+          description: Sprint identifier for the sealed audit receipt.
   jira:issuePanel:
     - key: contextweave-issue-panel
       resource: main-ui
@@ -79,6 +133,14 @@ modules:
       handler: index.balanceLoadAction
     - key: auditWcagHandler
       handler: index.auditWcagAction
+    - key: analyzeBlastRadiusHandler
+      handler: index.analyzeBlastRadiusAction
+    - key: reconcileSpecDriftHandler
+      handler: index.reconcileSpecDriftAction
+    - key: simulateRebalanceHandler
+      handler: index.simulateRebalanceAction
+    - key: sealAuditContextHandler
+      handler: index.sealAuditContextAction
 resources:
   - key: main-ui
     path: web

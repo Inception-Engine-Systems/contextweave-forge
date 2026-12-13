@@ -1,38 +1,182 @@
 {
+  "schema_version": "2.0.0",
+  "project": "contextweave-forge",
+  "contest_id": "codegeist-2026",
   "passed": true,
-  "verified_at_utc": "2026-12-03T14:34:34.123156+00:00",
-  "viewports": [
-    "390x844",
-    "1280x800"
-  ],
-  "checks": [
+  "non_synthetic": true,
+  "browser": "chromium-headless",
+  "measured_at_utc": "2026-12-13T11:25:43Z",
+  "duration_ms": 4958.7,
+  "console_errors": [],
+  "page_errors": [],
+  "local_failed_requests": [],
+  "viewports_tested": [
     {
-      "viewport": "390x844",
+      "viewport": "mobile_360x640",
+      "width": 360,
+      "height": 640,
+      "url": "/",
       "passed": true,
-      "health": "47/100",
-      "gini": "0.40",
-      "export_file": "contextweave-sprint-briefing.json",
-      "innerW": 390,
-      "innerH": 844,
-      "scrollW": 390,
-      "scrollH": 844,
-      "titleWidth": 192,
-      "minBtnH": 44
+      "innerWidth": 360,
+      "innerHeight": 640,
+      "scrollWidth": 360,
+      "scrollHeight": 640,
+      "headerHeight": 150,
+      "minTouchBtnH": 44,
+      "health": "45/100",
+      "p85": "8.2d",
+      "gini": "0.16",
+      "seal": "SEALED",
+      "consoleErrors": [],
+      "pageErrors": []
     },
     {
-      "viewport": "1280x800",
+      "viewport": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "url": "/web/index.html",
       "passed": true,
-      "health": "47/100",
-      "gini": "0.40",
-      "export_file": "contextweave-sprint-briefing.json",
-      "innerW": 1280,
-      "innerH": 800,
-      "scrollW": 1280,
-      "scrollH": 800,
-      "titleWidth": 241,
-      "minBtnH": 44
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "headerHeight": 150,
+      "minTouchBtnH": 44,
+      "health": "45/100",
+      "p85": "8.2d",
+      "gini": "0.16",
+      "seal": "SEALED",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile_landscape_844x390",
+      "width": 844,
+      "height": 390,
+      "url": "/web/index.html",
+      "passed": true,
+      "innerWidth": 844,
+      "innerHeight": 390,
+      "scrollWidth": 844,
+      "scrollHeight": 390,
+      "headerHeight": 62,
+      "minTouchBtnH": 44,
+      "health": "45/100",
+      "p85": "8.2d",
+      "gini": "0.16",
+      "seal": "SEALED",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "url": "/web/index.html",
+      "passed": true,
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024,
+      "headerHeight": 114,
+      "minTouchBtnH": 44,
+      "health": "45/100",
+      "p85": "8.2d",
+      "gini": "0.16",
+      "seal": "SEALED",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "desktop_1280x800",
+      "width": 1280,
+      "height": 800,
+      "url": "/web/index.html",
+      "passed": true,
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "scrollWidth": 1280,
+      "scrollHeight": 800,
+      "headerHeight": 62,
+      "minTouchBtnH": 44,
+      "health": "45/100",
+      "p85": "8.2d",
+      "gini": "0.16",
+      "seal": "SEALED",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "desktop_1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "url": "/web/index.html",
+      "passed": true,
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080,
+      "headerHeight": 62,
+      "minTouchBtnH": 44,
+      "health": "45/100",
+      "p85": "8.2d",
+      "gini": "0.16",
+      "seal": "SEALED",
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "desktop_4k_3840x2160",
+      "width": 3840,
+      "height": 2160,
+      "url": "/",
+      "passed": true,
+      "innerWidth": 3840,
+      "innerHeight": 2160,
+      "scrollWidth": 3840,
+      "scrollHeight": 2160,
+      "headerHeight": 62,
+      "minTouchBtnH": 44,
+      "health": "45/100",
+      "p85": "8.2d",
+      "gini": "0.16",
+      "seal": "SEALED",
+      "consoleErrors": [],
+      "pageErrors": []
     }
   ],
-  "console_errors": 0,
-  "page_errors": 0
+  "assertions": [
+    {
+      "name": "pristine_first_time_slate",
+      "passed": true
+    },
+    {
+      "name": "tarjan_dag_and_montecarlo_run",
+      "passed": true
+    },
+    {
+      "name": "adf_spec_drift_tab",
+      "passed": true
+    },
+    {
+      "name": "monte_carlo_and_gini_tab",
+      "passed": true
+    },
+    {
+      "name": "tamper_restore_and_compensating_rollback",
+      "passed": true
+    },
+    {
+      "name": "benchmarks_drawer_toggle",
+      "passed": true
+    },
+    {
+      "name": "export_proof_bundle_json",
+      "passed": true
+    },
+    {
+      "name": "reset_clean_slate",
+      "passed": true
+    }
+  ]
 }
