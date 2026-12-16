@@ -1,0 +1,32 @@
+{
+  "after_score": 1.0,
+  "before_score": 0.0,
+  "benchmarks": {
+    "all_seals_verified": true,
+    "avg_gini_after": 0.088,
+    "avg_gini_before": 0.3614,
+    "avg_ontime_after_pct": 94.48,
+    "avg_ontime_before_pct": 23.74,
+    "gini_reduction_pct": 75.65,
+    "present": true,
+    "summary_consistent": true,
+    "workloads": 5
+  },
+  "competition_id": "codegeist-2026",
+  "direction": "max",
+  "elapsed_sec": 0.863,
+  "kept": false,
+  "kind": "unit_tests_plus_benchmark_consistency",
+  "measured_at_utc": "2026-12-16T22:16:18Z",
+  "passed": true,
+  "playwright_e2e_passed": true,
+  "schema_version": "1.0.0",
+  "sota_deconstruction_present": true,
+  "unit_tests": {
+    "fail": 0,
+    "pass": 34,
+    "ran": true,
+    "returncode": 0,
+    "tests": 34
+  }
+}
