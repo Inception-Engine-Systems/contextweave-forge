@@ -1,6 +1,13 @@
 # ContextWeave Forge v2.0
 
-**Cross-Product Atlassian Forge & Rovo Graph Intelligence: Tarjan Dependency Cycle Breaking, Confluence ADF AST Spec-Drift Reconciliation, 2,000-Trial Monte Carlo Sprint Forecasting, Gini Burnout Balancing, and SHA-256 Merkle Audit Sealing**
+An engineering lead wakes up on sprint day 6 to find a release slipping even though everyone is closing tickets: two teams are quietly blocking each other in a loop, a Confluence spec tightened the SLA without updating a single Jira story, and one senior engineer is carrying half the review queue.
+
+## At a Glance
+
+- **Privacy Boundary**: All Jira issues, Confluence page trees, sprint histories, and SHA-256 audit seals stay inside your Atlassian Cloud tenant on Forge (`nodejs22.x`, least-privilege scopes) or run offline in the zero-login browser sandbox with zero third-party data exfiltration. Development, benchmarking, and demo synthesis ran on our local GPUs in-house at $0 cloud inference cost.
+- **Human-in-the-Loop Trust Moment**: ContextWeave never silently mutates a sprint board or overwrites a Confluence page. Before any ticket reassignment, PR reviewer swap, or spec-drift patch applies, the lead reviews a side-by-side preview of the before-and-after delivery date, reviewer load shift, and spec diff, approves explicitly, and gets a tamper-evident SHA-256 Merkle seal with one-click reverse-order rollback.
+- **Tangible, Verifiable Output**: A live Atlassian Forge app (`ari:cloud:ecosystem::app/09632aab-c393-43cc-9b16-d56049ff3d4e`), a zero-login browser sandbox, before-and-after sprint health readouts (cutting Auth Mobile Gateway p85 delivery from `26.1d` to `16.5d` and mean Gini inequality by `75.6%`), verifiable SHA-256 rollback receipts, and `34/34` passing `node --test` checks.
+- **Demo Hook (93.4s, Under 5 Min)**: Opens inside the first 20 seconds on a stalled cross-project sprint in Jira and immediately breaks the hidden Auth-to-Edge blocker loop to restore clean execution waves, then walks through silent Confluence SLA drift, 2,000-trial rebalancing, and live tamper rollback.
 
 ## Quick Links
 
