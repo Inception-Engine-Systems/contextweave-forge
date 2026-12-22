@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0.0",
-  "plan_id": "DP-CONTEXTWEAVE-FORGE-e5d03db8",
+  "plan_id": "DP-CONTEXTWEAVE-FORGE-9427cbc2",
   "slug": "contextweave-forge",
-  "title": "ContextWeave Forge",
-  "intent": "Atlassian Forge and Rovo dependency DAG solver, Confluence ADF AST differ, and Monte Carlo sprint cockpit",
-  "planned_at": "2026-12-13T11:23:58.971072+00:00",
-  "planned_epoch": 1797161038,
-  "app_dir": ".",
+  "title": "ContextWeave \u00b7 Sprint Unblocker for Jira, Confluence & Rovo",
+  "intent": "Human-first Sprint Unblocker & Spec Sync workspace for engineering leads using Atlassian Jira, Confluence, and Rovo",
+  "planned_at": "2026-12-22T19:16:09.299528+00:00",
+  "planned_epoch": 1797966969,
+  "app_dir": "/volume1/The Vault/Inception Engine Systems/tenants/jaharoni/workspaces/hackathon-clean-room/codegeist-2026",
   "atelier_studios": {
     "open_design_5250": {
       "online": true,
@@ -23,17 +23,17 @@
   },
   "lineage": {
     "product": "contextweave-forge",
-    "bg": "#FAF8F5",
-    "accent": "#4338CA",
-    "display_font": "Sora",
-    "body_font": "Sora",
+    "bg": "#133621",
+    "accent": "#f4d96c",
+    "display_font": "Epilogue",
+    "body_font": "Epilogue",
     "mono_font": "IBM Plex Mono",
     "topology": "UNIQUE NON-STATIC TOPOLOGY (Colour chapters): Every section is a chapter with its own flat colour, floor to ceiling. The page reads like a set of posters hung in a row, held together by one typeface and one grid. The colours are not decoration: they come from the subject (the brand's packaging, the artist MUST include bespoke non-repeated layout, real interactive kinetic layer (Canvas/WebGL/animated SVG/drag physics), working slide-out Settings & Detail drawers, and zero static flat card clones.",
     "motion_engine": "Carried picture: Live spring-damped motion, drag/scrub interaction, animated transitions",
-    "surface_path": "web/index.html",
+    "surface_path": "/volume1/The Vault/Inception Engine Systems/tenants/jaharoni/workspaces/hackathon-clean-room/codegeist-2026/web/index.html",
     "claimed_at": "2026-11-28T12:40:08.992256+00:00"
   },
-  "scroll_architecture": "zero_scroll_paged",
+  "scroll_architecture": "split_inspector_bounded",
   "screen_budgets": {
     "iphone_safari_390x664": {
       "viewport": [
@@ -45,7 +45,7 @@
       "header_max_items": 2,
       "controls_strip_max_px": 48,
       "controls_planned_px": 42,
-      "filter_strategy": "bottom_sheet",
+      "filter_strategy": "single_row_max_3",
       "bottom_nav_max_px": 56,
       "bottom_nav_planned_px": 54,
       "chrome_total_pct": 21.7,

@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0.0",
-  "plan_id": "DP-CONTEXTWEAVE-FORGE-WEB-d55220da",
+  "plan_id": "DP-CONTEXTWEAVE-FORGE-WEB-8c4d0b2d",
   "slug": "contextweave-forge-web",
-  "title": "ContextWeave Forge",
-  "intent": "Atlassian Forge and Rovo dependency DAG solver, Confluence ADF AST differ, and Monte Carlo sprint cockpit",
-  "planned_at": "2026-12-13T11:23:59.104771+00:00",
-  "planned_epoch": 1797161039,
-  "app_dir": "./web",
+  "title": "ContextWeave \u00b7 Sprint Unblocker for Jira, Confluence & Rovo",
+  "intent": "Human-first Sprint Unblocker & Spec Sync workspace for engineering leads using Atlassian Jira, Confluence, and Rovo",
+  "planned_at": "2026-12-22T19:16:09.353451+00:00",
+  "planned_epoch": 1797966969,
+  "app_dir": "/volume1/The Vault/Inception Engine Systems/tenants/jaharoni/workspaces/hackathon-clean-room/codegeist-2026/web",
   "atelier_studios": {
     "open_design_5250": {
       "online": true,
@@ -23,17 +23,17 @@
   },
   "lineage": {
     "product": "contextweave-forge-web",
-    "bg": "#FAF8F5",
-    "accent": "#4338CA",
-    "display_font": "Sora",
-    "body_font": "Sora",
+    "bg": "#9c1220",
+    "accent": "#ffd9dc",
+    "display_font": "STIX Two Text",
+    "body_font": "STIX Two Text",
     "mono_font": "IBM Plex Mono",
     "topology": "UNIQUE NON-STATIC TOPOLOGY (The name as a monument): The name is the headline. Set it so large that it becomes architecture: as wide as the viewport, cropped by an edge, or stacked to fill the screen. Nothing else on the first screen competes; the description of what this is drops to a single small sentence. The MUST include bespoke non-repeated layout, real interactive kinetic layer (Canvas/WebGL/animated SVG/drag physics), working slide-out Settings & Detail drawers, and zero static flat card clones.",
     "motion_engine": "Index with preview: Live spring-damped motion, drag/scrub interaction, animated transitions",
-    "surface_path": "web/index.html",
+    "surface_path": "/volume1/The Vault/Inception Engine Systems/tenants/jaharoni/workspaces/hackathon-clean-room/codegeist-2026/web/index.html",
     "claimed_at": "2026-12-13T11:23:59.104053+00:00"
   },
-  "scroll_architecture": "zero_scroll_paged",
+  "scroll_architecture": "split_inspector_bounded",
   "screen_budgets": {
     "iphone_safari_390x664": {
       "viewport": [
@@ -45,7 +45,7 @@
       "header_max_items": 2,
       "controls_strip_max_px": 48,
       "controls_planned_px": 42,
-      "filter_strategy": "bottom_sheet",
+      "filter_strategy": "single_row_max_3",
       "bottom_nav_max_px": 56,
       "bottom_nav_planned_px": 54,
       "chrome_total_pct": 21.7,

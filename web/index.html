@@ -3,148 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ContextWeave Forge | Editorial Graph Studio for Atlassian Rovo</title>
+  <title>ContextWeave · Sprint Unblocker for Jira, Confluence &amp; Rovo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <style>
-    :root {
-      --studio-pad: 13px;
-      --studio-gap: 21px;
-      --studio-rail: 34px;
-      --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .cw-header {
-      min-width: 0;
-    }
-    .cw-editorial-surface {
-      background-image: radial-gradient(circle at 86% 10%, rgba(67, 56, 202, 0.075), transparent 46%);
-    }
-    @keyframes cwDotGlow {
-      0%, 100% { opacity: 0.7; }
-      50% { opacity: 1; }
-    }
-    @media (max-width: 960px) {
-      .cw-main {
-        grid-template-columns: 1fr;
-      }
-    }
+    :root { --cw-critical-pad: 13px; --cw-critical-gap: 21px; }
+    .cw-header, .cw-brand, .cw-brand-copy { min-width: 0; }
+    @keyframes cwPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
   </style>
 </head>
-<body class="cw-editorial-surface">
-  <div class="cw-grain" aria-hidden="true"></div>
-  <div class="cw-shell">
-    <header class="cw-header">
+<body>
+  <div class="cw-shell" data-design-node="cw-root-shell">
+    <header class="cw-header" data-design-node="cw-top-bar">
       <div class="cw-brand">
         <div class="cw-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="6" cy="6" r="3" />
-            <circle cx="18" cy="6" r="3" />
-            <circle cx="12" cy="18" r="3" />
-            <path d="M8.5 7.5L11 15.5M15.5 7.5L13 15.5M9 6h6" />
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="2" width="5.5" height="5.5" rx="1.4" fill="#FFFFFF" />
+            <rect x="10.5" y="2" width="5.5" height="5.5" rx="1.4" fill="#BFD4FF" />
+            <rect x="2" y="10.5" width="5.5" height="5.5" rx="1.4" fill="#6EE7B7" />
+            <path d="M10.5 13.25H16M13.25 10.5V16" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
           </svg>
         </div>
         <div class="cw-brand-copy">
-          <h1 class="cw-brand-title">ContextWeave Forge</h1>
-          <span class="cw-brand-sub">Atlassian Forge &amp; Rovo Graph Studio</span>
+          <span class="cw-brand-title">ContextWeave</span>
+          <span class="cw-brand-sub">Sprint Unblocker for Jira, Confluence &amp; Rovo</span>
         </div>
       </div>
 
       <div class="cw-actions">
-        <select id="cw-preset-select" class="cw-select" aria-label="Sprint Scenario Preset">
-          <option value="authMobileGateway">Auth Mobile Gateway</option>
-          <option value="pciLedgerSettlement">PCI Ledger Settlement</option>
-          <option value="wcagDesignRollout">WCAG Design Rollout</option>
+        <label class="cw-sr-only" for="cw-preset-select">Choose Jira Sprint</label>
+        <select id="cw-preset-select" class="cw-select" aria-label="Choose Jira Sprint">
+          <option value="authMobileGateway">Mobile Auth Sprint (6 tickets)</option>
+          <option value="pciLedgerSettlement">Payments Settlement (4 tickets)</option>
+          <option value="wcagDesignRollout">Design Rollout (3 tickets)</option>
         </select>
-        <button id="cw-run-btn" class="cw-btn cw-btn-primary" data-intent="primary" type="button">Run Graph &amp; Rebalance</button>
-        <button id="cw-bench-btn" class="cw-btn" type="button">Benchmarks</button>
-        <button id="cw-export-btn" class="cw-btn" type="button">Export Proof</button>
-        <button id="cw-reset-btn" class="cw-btn" type="button">Reset</button>
+
+        <button id="cw-run-btn" class="cw-btn cw-btn-primary" data-intent="primary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Analyze &amp; Unblock Sprint</span>
+        </button>
+
+        <a class="cw-btn cw-btn-ghost cw-install-link" href="https://developer.atlassian.com/console/install/09632aab-c393-43cc-9b16-d56049ff3d4e?signature=AYABeIFTNFSw97PnWqRV5WXvSPIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB%2BJ71sixHiBRwIg59Rjj6ZgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLzYasPHK9GsfU7oYQIBEIA71UR0VqbzrVLWJbyNFdjRPxt3tH4b5WgwEFY5vo7olbQpuy2xZNp3qhpA%2Fafl3zZn5iIrDrR9Ecubao0AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZYMZW2ZYPW7d4uPMsyoXtAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMHUWRs160uB7zerBpAgEQgDusJz3%2F2N7QDw27F5JO1LbOhPQDuLEQ2R3vnafPwM4CtL8ZSJ9B6Bhy4GyzGEGN6RrJgu2ZGz7Dps%2BxJwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAaBngUPBXXboyY53Gel3XWwAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy45IrG5pUdGNWuodICARCAO3pYLsP08CmSOsvYs%2BFxMPdIZUdyDM3Bq6Za%2FbbHqYut106B80aYPOUgH1dBXG31CeFC2gGALUzXQtwfAgAAAAAMAAAQAAAAAAAAAAAAAAAAADVfXxn6teKXN7p%2B0K0eoaL%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLZnKGU7Zy0A6eZqxeCJrAoqbzcOgWTKE4nhBIQ6mUW%2FHPCoLNMDV73y5Jv9JGfwxC7U6%2FYGxuVMeG15oMdZevVh2E%3D&product=jira&product=confluence" target="_blank" rel="noopener noreferrer">Install on Jira</a>
+        <button id="cw-bench-btn" class="cw-btn cw-btn-ghost" type="button">Benchmarks</button>
+        <button id="cw-export-btn" class="cw-btn cw-btn-ghost" type="button">Export Brief</button>
+        <button id="cw-reset-btn" class="cw-btn cw-btn-subtle" type="button">Reset</button>
       </div>
     </header>
 
-    <main class="cw-main">
-      <section class="cw-rail" aria-label="Blocker DAG and Monte Carlo Studio">
-        <div class="cw-card">
-          <div class="cw-card-head">
-            <span class="cw-kicker">Tarjan Dependency DAG &amp; Cycle Breaker</span>
-            <div class="cw-toolbar-inline">
-              <button id="cw-toggle-cycle-btn" class="cw-btn cw-btn-compact" type="button">Tarjan Cycles Broken</button>
-              <button id="cw-toggle-rebal-btn" class="cw-btn cw-btn-compact" type="button">Showing Rebalanced</button>
+    <section class="cw-kpi-grid" aria-label="Sprint Summary Metrics" data-design-node="cw-kpi-strip">
+      <article class="cw-kpi-card">
+        <div class="cw-kpi-top">
+          <span class="cw-kpi-label">Sprint Health</span>
+          <span id="cw-kpi-health-pill" class="cw-pill cw-pill-neutral">Pick a sprint</span>
+        </div>
+        <div id="cw-metric-health" class="cw-kpi-val">Awaiting</div>
+        <div id="cw-kpi-health-sub" class="cw-kpi-sub">Checks blockers, spec changes &amp; review queue</div>
+      </article>
+
+      <article class="cw-kpi-card">
+        <div class="cw-kpi-top">
+          <span class="cw-kpi-label">Delivery Forecast</span>
+          <span id="cw-kpi-p85-pill" class="cw-pill cw-pill-blue">85% confidence</span>
+        </div>
+        <div id="cw-metric-p85" class="cw-kpi-val">--</div>
+        <div id="cw-kpi-p85-sub" class="cw-kpi-sub">2,000 simulated sprint runs</div>
+      </article>
+
+      <article class="cw-kpi-card">
+        <div class="cw-kpi-top">
+          <span class="cw-kpi-label">Team Balance</span>
+          <span class="cw-kpi-mono-tag">Gini <span id="cw-metric-gini">0.00</span></span>
+        </div>
+        <div id="cw-kpi-balance-title" class="cw-kpi-val">Standby</div>
+        <div id="cw-kpi-balance-sub" class="cw-kpi-sub">Spots overloaded engineers &amp; PR queues</div>
+      </article>
+
+      <article class="cw-kpi-card">
+        <div class="cw-kpi-top">
+          <span class="cw-kpi-label">Change Safety</span>
+          <span id="cw-kpi-seal-pill" class="cw-pill cw-pill-emerald">1-click undo</span>
+        </div>
+        <div id="cw-metric-seal" class="cw-kpi-val">Ready</div>
+        <div id="cw-kpi-seal-sub" class="cw-kpi-sub">Cryptographic SHA-256 change receipt</div>
+      </article>
+    </section>
+
+    <nav class="cw-mobile-switcher" aria-label="Workspace Section Switcher">
+      <button id="cw-mob-stage-btn" class="cw-mob-switch-btn is-active" type="button">Blocker Map</button>
+      <button id="cw-mob-insp-btn" class="cw-mob-switch-btn" type="button">Inspector &amp; Actions</button>
+    </nav>
+
+    <main id="cw-main-workspace" class="cw-main" data-mobile-pane="stage" data-design-node="cw-split-workspace">
+      <section id="cw-stage-panel" class="cw-stage-panel" aria-label="Sprint Blocker Map">
+        <div class="cw-stage-header">
+          <div class="cw-stage-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5 11 15.2M15.4 7.5 13 15.2M9 6h6"/></svg>
+            <h1 id="cw-stage-heading" class="cw-stage-title">Sprint Blocker Map</h1>
+            <span id="cw-stage-badge" class="cw-pill cw-pill-blue">Zero-login sandbox</span>
+          </div>
+
+          <div class="cw-stage-controls">
+            <div class="cw-segmented" role="group" aria-label="Before and After Fix Comparison">
+              <button id="cw-toggle-before-btn" class="cw-seg-btn" type="button">Before Fix (Stalled)</button>
+              <button id="cw-toggle-rebal-btn" class="cw-seg-btn is-active" type="button">After Fix (Unblocked)</button>
+            </div>
+            <button id="cw-toggle-view-btn" class="cw-btn cw-btn-compact" type="button" title="Switch between Execution Wave Cards and Dependency Flow Graph">Flow Graph</button>
+          </div>
+        </div>
+
+        <div class="cw-stage-body">
+          <div id="cw-welcome-slate" class="cw-welcome-slate">
+            <div class="cw-welcome-intro">
+              <span class="cw-eyebrow">HOW CONTEXTWEAVE HELPS YOUR TEAM</span>
+              <h2 class="cw-welcome-headline">Unblock stalled Jira sprints before release week slips.</h2>
+              <p class="cw-welcome-copy">Pick a sample engineering sprint below (or click <strong>Analyze &amp; Unblock Sprint</strong> above) to break circular ticket loops, catch Confluence spec changes that haven't reached Jira yet, and rebalance overloaded reviewers.</p>
+            </div>
+
+            <div class="cw-scenario-cards">
+              <button class="cw-scenario-card" data-preset="authMobileGateway" type="button">
+                <div class="cw-scenario-card-top">
+                  <span class="cw-pill cw-pill-danger">1 Circular Loop</span>
+                  <span class="cw-mono-sm">6 Jira tickets · 18d sprint</span>
+                </div>
+                <strong class="cw-scenario-card-title">Mobile Auth Gateway Sprint</strong>
+                <span class="cw-scenario-card-desc">AUTH-101 and EDGE-204 are blocking each other while Confluence spec CONF-88 tightened latency from 25ms to 15ms.</span>
+                <span class="cw-scenario-card-cta">Unblock Mobile Auth Sprint &rarr;</span>
+              </button>
+
+              <button class="cw-scenario-card" data-preset="pciLedgerSettlement" type="button">
+                <div class="cw-scenario-card-top">
+                  <span class="cw-pill cw-pill-amber">Spec SLA Tightened</span>
+                  <span class="cw-mono-sm">4 Jira tickets · 14d sprint</span>
+                </div>
+                <strong class="cw-scenario-card-title">Payments Settlement Sprint</strong>
+                <span class="cw-scenario-card-desc">Escrow commit latency tightened from 40ms to 20ms in CONF-142 while Liam carries 5 open tickets and 3 PR reviews.</span>
+                <span class="cw-scenario-card-cta">Unblock Payments Sprint &rarr;</span>
+              </button>
+
+              <button class="cw-scenario-card" data-preset="wcagDesignRollout" type="button">
+                <div class="cw-scenario-card-top">
+                  <span class="cw-pill cw-pill-blue">A11y Audit</span>
+                  <span class="cw-mono-sm">3 Jira tickets · 10d sprint</span>
+                </div>
+                <strong class="cw-scenario-card-title">Design System Rollout</strong>
+                <span class="cw-scenario-card-desc">Verify 44px touch targets and WCAG 2.2 AA acceptance criteria across DS-501, DS-502, and APP-812 before ship.</span>
+                <span class="cw-scenario-card-cta">Unblock Design Rollout &rarr;</span>
+              </button>
+            </div>
+
+            <div class="cw-welcome-pillars">
+              <div class="cw-pillar-item">
+                <strong class="cw-pillar-title">1. Break Circular Loops</strong>
+                <span class="cw-pillar-copy">Finds tickets blocking each other across Jira projects and defers the lowest-risk link.</span>
+              </div>
+              <div class="cw-pillar-item">
+                <strong class="cw-pillar-title">2. Catch Spec Drift Early</strong>
+                <span class="cw-pillar-copy">Flags Confluence SLA edits before engineers build against stale Jira acceptance criteria.</span>
+              </div>
+              <div class="cw-pillar-item">
+                <strong class="cw-pillar-title">3. Rebalance &amp; 1-Click Undo</strong>
+                <span class="cw-pillar-copy">Shifts queued PR reviews off overloaded leads with a verifiable undo receipt.</span>
+              </div>
             </div>
           </div>
-          <h2 class="cw-headline">Resolve circular Jira blockers before sprint delivery slips.</h2>
-          <p class="cw-copy">ContextWeave links cross-project dependency graphs, Confluence ADF structural diffs, 2,000-trial Monte Carlo forecasts, Gini burnout load balance, and SHA-256 audit seals.</p>
+
+          <div id="cw-wave-board" class="cw-wave-board cw-hidden" aria-label="Execution Waves"></div>
+
+          <div id="cw-graph-wrap" class="cw-canvas-wrap cw-hidden">
+            <canvas id="cw-dag-canvas" aria-label="Interactive Jira dependency flow graph"></canvas>
+          </div>
         </div>
 
-        <div class="cw-canvas-wrap">
-          <canvas id="cw-dag-canvas" aria-label="Interactive Jira dependency graph canvas"></canvas>
-        </div>
-
-        <div class="cw-canvas-sub">
-          <canvas id="cw-mc-canvas" aria-label="2000-trial Monte Carlo sprint delivery histogram"></canvas>
-        </div>
-
-        <div class="cw-rovo-box" aria-live="polite">
-          <div class="cw-kicker"><span class="cw-live-dot"></span>Rovo Sprint Concierge</div>
-          <div id="cw-rovo-output">ContextWeave Sprint Concierge ready. Select a workspace preset and run the solver.</div>
+        <div class="cw-timeline-banner" aria-live="polite">
+          <div class="cw-timeline-top">
+            <div class="cw-timeline-title">
+              <span class="cw-eyebrow">DELIVERY TIMELINE</span>
+              <span id="cw-timeline-compare" class="cw-timeline-numbers">Select a sprint to compare baseline vs. unblocked delivery</span>
+            </div>
+            <span id="cw-timeline-saved" class="cw-pill cw-pill-emerald">Ready</span>
+          </div>
+          <div class="cw-progress-track" aria-hidden="true">
+            <div id="cw-progress-fill" class="cw-progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="cw-rovo-row">
+            <div class="cw-rovo-text">
+              <span class="cw-live-dot" aria-hidden="true"></span>
+              <span id="cw-rovo-output">Rovo Concierge ready. Pick any sprint scenario to preview recommended Jira &amp; Confluence fixes.</span>
+            </div>
+            <canvas id="cw-mc-canvas" class="cw-spark-canvas" width="160" height="36" aria-label="Delivery confidence distribution"></canvas>
+          </div>
         </div>
       </section>
 
-      <section class="cw-rail" aria-label="Diagnostic Ledger">
-        <div class="cw-metrics-strip">
-          <div class="cw-metric">
-            <div class="cw-metric-label">SPRINT HEALTH</div>
-            <div id="cw-metric-health" class="cw-metric-val">Awaiting</div>
-          </div>
-          <div class="cw-metric">
-            <div class="cw-metric-label">MONTE CARLO P85</div>
-            <div id="cw-metric-p85" class="cw-metric-val">--</div>
-          </div>
-          <div class="cw-metric">
-            <div class="cw-metric-label">LOAD GINI</div>
-            <div id="cw-metric-gini" class="cw-metric-val">0.00</div>
-          </div>
-          <div class="cw-metric">
-            <div class="cw-metric-label">AUDIT SEAL</div>
-            <div id="cw-metric-seal" class="cw-metric-val">Ready</div>
-          </div>
+      <aside id="cw-inspector-panel" class="cw-inspector-panel" aria-label="Sprint Inspector and Actions">
+        <div class="cw-tabs" role="tablist" aria-label="Inspector sections">
+          <button class="cw-tab" role="tab" aria-selected="true" data-tab="dag" type="button">Blockers &amp; Waves</button>
+          <button class="cw-tab" role="tab" aria-selected="false" data-tab="adf" type="button">Spec Changes</button>
+          <button class="cw-tab" role="tab" aria-selected="false" data-tab="montecarlo" type="button">Team Workload</button>
+          <button class="cw-tab" role="tab" aria-selected="false" data-tab="audit" type="button">Safety &amp; Undo</button>
         </div>
 
-        <div class="cw-tabs" role="tablist" aria-label="Diagnostic views">
-          <button class="cw-tab" role="tab" aria-selected="true" data-tab="dag" type="button">DAG &amp; Cycles</button>
-          <button class="cw-tab" role="tab" aria-selected="false" data-tab="adf" type="button">ADF Spec Drift</button>
-          <button class="cw-tab" role="tab" aria-selected="false" data-tab="montecarlo" type="button">Monte Carlo &amp; Gini</button>
-          <button class="cw-tab" role="tab" aria-selected="false" data-tab="audit" type="button">WCAG &amp; Audit Seal</button>
-        </div>
-
-        <div id="cw-detail-list" class="cw-list"></div>
-      </section>
+        <div id="cw-detail-list" class="cw-detail-list"></div>
+      </aside>
     </main>
-
-    <footer class="cw-footer">
-      <span>Atlassian Forge nodejs22.x | 7 Rovo Agent Actions | Zero-Login Sandbox</span>
-      <span>Editorial Graph Studio | MIT License</span>
-    </footer>
   </div>
 
   <div id="cw-drawer-backdrop" class="cw-drawer-backdrop" aria-hidden="true">
     <aside class="cw-drawer" role="dialog" aria-label="Empirical Benchmarks and Forge Manifest">
-      <div class="cw-card-head">
+      <div class="cw-drawer-head">
         <div>
-          <div class="cw-kicker">Empirical Evaluation</div>
-          <h2 class="cw-headline" style="margin-bottom:0;">5-Workload Graph Benchmark</h2>
+          <span class="cw-eyebrow">VERIFIED BENCHMARKS &amp; FORGE MANIFEST</span>
+          <h2 class="cw-drawer-title">5-Workload Sprint Evaluation</h2>
         </div>
-        <button id="cw-close-drawer" class="cw-btn" type="button">Close</button>
+        <button id="cw-close-drawer" class="cw-btn cw-btn-ghost" type="button">Close</button>
       </div>
-      <div id="cw-bench-body" class="cw-list"></div>
-      <div class="cw-row">
-        <div class="cw-row-main">
-          <strong>Registered Forge &amp; Rovo Actions</strong>
-          <div class="cw-row-meta cw-mono">link-sprint-context, balance-cognitive-load, audit-wcag-specs, analyze-blocker-blast-radius, reconcile-spec-drift, simulate-sprint-rebalance, seal-audit-context</div>
+      <div id="cw-bench-body" class="cw-detail-list"></div>
+      <div class="cw-card">
+        <div class="cw-card-row">
+          <strong>7 Registered Atlassian Rovo Actions</strong>
+          <span class="cw-pill cw-pill-blue">Forge nodejs22.x</span>
         </div>
-        <span class="cw-badge cw-badge-indigo">nodejs22.x</span>
+        <p class="cw-card-meta cw-mono-sm">analyze-blocker-blast-radius · reconcile-spec-drift · simulate-sprint-rebalance · seal-audit-context · link-sprint-context · balance-cognitive-load · audit-wcag-specs</p>
       </div>
     </aside>
   </div>
