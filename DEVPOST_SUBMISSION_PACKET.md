@@ -1,12 +1,14 @@
 # Devpost Submission Packet: ContextWeave Forge v2.0
 
-- **Competition**: Atlassian Codegeist 2026: Build with Context ($120,000 Track / $170,000 Total Prize Pool, Due Tue Dec 22, 2026 at 3:00 PM EST)
+- **Competition**: Atlassian Codegeist 2026: Build with Context ($120,000 Total Prize Pool, Due Tue Dec 22, 2026 at 3:00 PM EST)
+- **Main Category Track**: `Apps for Software Teams`
+- **Bonus Prize Category**: `Best Rovo Agent / Assignable Agents`
 - **Project Name**: `ContextWeave Forge`
 - **Elevator Pitch (Tagline <= 200 chars)**: `Stop sprint slips caused by hidden blocker loops and silent Confluence edits. See the real delivery date, rebalance overloaded reviewers, and undo any action in one click inside Jira and Rovo.`
 - **Live Judge Sandbox URL**: `https://inception-engine-systems.github.io/contextweave-forge/`
 - **Demo Video (1080p30 Narrated Walkthrough, 93.4s, 854.5 kbps H.264 + AAC)**: `https://youtu.be/07WvU3EO4Ao` (`demo/contextweave_demo.mp4`)
 - **Public GitHub Repository**: `https://github.com/Inception-Engine-Systems/contextweave-forge`
-- **Registered Forge App ID**: `ari:cloud:ecosystem::app/09632aab-c393-43cc-9b16-d56049ff3d4e`
+- **Registered Forge App ID**: `ari:cloud:ecosystem::app/09632aab-c393-43cc-9b16-d56049ff3d4e` (Production `v2.2.0`, `forge lint` 0 errors, Runs on Atlassian eligible)
 - **Demo Atlassian Cloud Site**: `https://one-atlas-nate.atlassian.net`
 - **Judge Forge Installation Link (Jira + Confluence Production)**: `https://developer.atlassian.com/console/install/09632aab-c393-43cc-9b16-d56049ff3d4e?signature=AYABeIFTNFSw97PnWqRV5WXvSPIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB%2BJ71sixHiBRwIg59Rjj6ZgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLzYasPHK9GsfU7oYQIBEIA71UR0VqbzrVLWJbyNFdjRPxt3tH4b5WgwEFY5vo7olbQpuy2xZNp3qhpA%2Fafl3zZn5iIrDrR9Ecubao0AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZYMZW2ZYPW7d4uPMsyoXtAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMHUWRs160uB7zerBpAgEQgDusJz3%2F2N7QDw27F5JO1LbOhPQDuLEQ2R3vnafPwM4CtL8ZSJ9B6Bhy4GyzGEGN6RrJgu2ZGz7Dps%2BxJwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAaBngUPBXXboyY53Gel3XWwAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy45IrG5pUdGNWuodICARCAO3pYLsP08CmSOsvYs%2BFxMPdIZUdyDM3Bq6Za%2FbbHqYut106B80aYPOUgH1dBXG31CeFC2gGALUzXQtwfAgAAAAAMAAAQAAAAAAAAAAAAAAAAADVfXxn6teKXN7p%2B0K0eoaL%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLZnKGU7Zy0A6eZqxeCJrAoqbzcOgWTKE4nhBIQ6mUW%2FHPCoLNMDV73y5Jv9JGfwxC7U6%2FYGxuVMeG15oMdZevVh2E%3D&product=jira&product=confluence`
 - **Built With Tags**: `atlassian-forge, atlassian-rovo, jira, confluence, nodejs, javascript, wcag, html5`
@@ -63,8 +65,7 @@ Adding Bitbucket/GitHub PR webhook triggers via Forge webtriggers, inline Conflu
 ---
 
 ## Pre-Deadline Checklist (Before Tue Dec 22, 2026 at 3:00 PM EST)
-- [ ] Re-verify the Forge production install link & signature in an incognito browser session.
-- [ ] Verify the live sandbox URL (`https://inception-engine-systems.github.io/contextweave-forge/`) and GitHub repo load cleanly without auth.
-- [ ] Confirm YouTube video (`https://youtu.be/07WvU3EO4Ao`) plays publicly/unlisted with audio and crisp 1080p legibility in the first 20 seconds.
-- [ ] Paste the updated tagline and written answers above into the Devpost submission form (human review before clicking Submit).
-- [ ] Note: Verify prize pool figure on Devpost ($120,000 tracked vs. $170,000 original packet) before final copy-paste.
+- [x] Verify Forge production `v2.2.0` (`0` lint errors, 7 Rovo actions, Runs on Atlassian eligible) and live HTTP 200 production install link.
+- [x] Verify live sandbox URL (`https://inception-engine-systems.github.io/contextweave-forge/`) and public GitHub repo load cleanly with HTTP 200 without auth.
+- [ ] Confirm YouTube video plays publicly (`Public` visibility) with audio and crisp 1080p legibility in the first 20 seconds (upload 93.4s `demo/contextweave_demo.mp4` via 1-Tap Launchpad uploader or flip `https://youtu.be/07WvU3EO4Ao` to Public).
+- [ ] Select Track `Apps for Software Teams` + Bonus `Best Rovo Agent / Assignable Agents`, paste the answers above into Devpost, and click Submit Project.

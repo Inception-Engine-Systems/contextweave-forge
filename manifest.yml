@@ -63,7 +63,7 @@ modules:
           description: Issue key to audit.
     - key: analyze-blocker-blast-radius
       name: Analyze Blocker Blast Radius
-      function: analyzeBlastRadiusHandler
+      function: blastRadiusHandler
       actionVerb: GET
       description: Runs Tarjan strongly-connected-components cycle breaking, CPM slack,
         and cross-project downstream blast-radius scoring.
@@ -75,7 +75,7 @@ modules:
           description: Root Jira issue key to analyze blast radius.
     - key: reconcile-spec-drift
       name: Reconcile Confluence Spec Drift
-      function: reconcileSpecDriftHandler
+      function: specDriftHandler
       actionVerb: UPDATE
       description: Diffs Confluence ADF AST nodes against Jira epic and story acceptance
         criteria and emits idempotent sync patches with rollback snapshots.
@@ -87,7 +87,7 @@ modules:
           description: Confluence page identifier to reconcile against Jira tickets.
     - key: simulate-sprint-rebalance
       name: Simulate Sprint Rebalance
-      function: simulateRebalanceHandler
+      function: simRebalanceHandler
       actionVerb: UPDATE
       description: Executes 2,000-trial deterministic Monte Carlo delivery simulation and
         computes optimal ticket and PR reviewer reassignments.
@@ -133,11 +133,11 @@ modules:
       handler: index.balanceLoadAction
     - key: auditWcagHandler
       handler: index.auditWcagAction
-    - key: analyzeBlastRadiusHandler
+    - key: blastRadiusHandler
       handler: index.analyzeBlastRadiusAction
-    - key: reconcileSpecDriftHandler
+    - key: specDriftHandler
       handler: index.reconcileSpecDriftAction
-    - key: simulateRebalanceHandler
+    - key: simRebalanceHandler
       handler: index.simulateRebalanceAction
     - key: sealAuditContextHandler
       handler: index.sealAuditContextAction
