@@ -13,7 +13,7 @@ An engineering lead wakes up on sprint day 6 to find a release slipping even tho
 
 - **Live Zero-Login Editorial Graph Studio**: [https://inception-engine-systems.github.io/contextweave-forge/](https://inception-engine-systems.github.io/contextweave-forge/) (`index.html` / `web/index.html`)
 - **Registered Atlassian Forge App ID**: `ari:cloud:ecosystem::app/09632aab-c393-43cc-9b16-d56049ff3d4e` (`nodejs22.x`, `manifest.yml`)
-- **1080p30 Narrated Demo Walkthrough**: [`demo/contextweave_demo.mp4`](demo/contextweave_demo.mp4) (`93.4s`, `1920x1080` H.264 `854.5 kbps` + `123.8 kbps` AAC Kokoro TTS, `https://youtu.be/07WvU3EO4Ao`)
+- **1080p30 Narrated Demo Walkthrough**: [`demo/contextweave_demo.mp4`](demo/contextweave_demo.mp4) (`93.4s`, `1920x1080` H.264 `854.5 kbps` + `123.8 kbps` AAC Kokoro TTS, `https://youtu.be/xknz_Xc9YZI`)
 - **Empirical Benchmark Harness**: [`benchmarks/run_benchmarks.js`](benchmarks/run_benchmarks.js) (`benchmarks/benchmark_results.json` & `artifacts/benchmark_results.json`)
 - **Devpost Submission Packet**: [`DEVPOST_SUBMISSION_PACKET.md`](DEVPOST_SUBMISSION_PACKET.md)
 

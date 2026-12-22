@@ -6,7 +6,7 @@
 - **Project Name**: `ContextWeave Forge`
 - **Elevator Pitch (Tagline <= 200 chars)**: `Stop sprint slips caused by hidden blocker loops and silent Confluence edits. See the real delivery date, rebalance overloaded reviewers, and undo any action in one click inside Jira and Rovo.`
 - **Live Judge Sandbox URL**: `https://inception-engine-systems.github.io/contextweave-forge/`
-- **Demo Video (1080p30 Narrated Walkthrough, 93.4s, 854.5 kbps H.264 + AAC)**: `https://youtu.be/07WvU3EO4Ao` (`demo/contextweave_demo.mp4`)
+- **Demo Video (1080p30 Narrated Walkthrough, 93.4s, 854.5 kbps H.264 + AAC)**: `https://youtu.be/xknz_Xc9YZI` (`demo/contextweave_demo.mp4`)
 - **Public GitHub Repository**: `https://github.com/Inception-Engine-Systems/contextweave-forge`
 - **Registered Forge App ID**: `ari:cloud:ecosystem::app/09632aab-c393-43cc-9b16-d56049ff3d4e` (Production `v2.2.0`, `forge lint` 0 errors, Runs on Atlassian eligible)
 - **Demo Atlassian Cloud Site**: `https://one-atlas-nate.atlassian.net`
@@ -67,5 +67,5 @@ Adding Bitbucket/GitHub PR webhook triggers via Forge webtriggers, inline Conflu
 ## Pre-Deadline Checklist (Before Tue Dec 22, 2026 at 3:00 PM EST)
 - [x] Verify Forge production `v2.2.0` (`0` lint errors, 7 Rovo actions, Runs on Atlassian eligible) and live HTTP 200 production install link.
 - [x] Verify live sandbox URL (`https://inception-engine-systems.github.io/contextweave-forge/`) and public GitHub repo load cleanly with HTTP 200 without auth.
-- [ ] Confirm YouTube video plays publicly (`Public` visibility) with audio and crisp 1080p legibility in the first 20 seconds (upload 93.4s `demo/contextweave_demo.mp4` via 1-Tap Launchpad uploader or flip `https://youtu.be/07WvU3EO4Ao` to Public).
+- [ ] Confirm YouTube video plays publicly (`Public` visibility) with audio and crisp 1080p legibility in the first 20 seconds (upload 93.4s `demo/contextweave_demo.mp4` via 1-Tap Launchpad uploader or flip `https://youtu.be/xknz_Xc9YZI` to Public).
 - [ ] Select Track `Apps for Software Teams` + Bonus `Best Rovo Agent / Assignable Agents`, paste the answers above into Devpost, and click Submit Project.
